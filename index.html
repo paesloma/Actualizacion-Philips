@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html class="telFlasherClass">
+<html class="telFlasherClass" lang="es">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Telink OTA</title>
+<title>Actualizador de Controles Philips</title>
 <style>
   body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
   button { padding: 10px 16px; font-size: 16px; cursor: pointer; margin: 5px 5px 5px 0; }
@@ -38,16 +38,16 @@ function handleError(error) {
     resetVariables();
     if (connectTrys < 5) {
         connectTrys++;
-        addLog("Reconnect " + connectTrys + " from " + 5);
+        addLog("Reintento " + connectTrys + " de 5");
         doConnect();
     } else {
-        addLog("Something went wrong, too many reconnects");
+        addLog("No se pudo conectar tras varios intentos.");
         connectTrys = 0;
     }
 }
 
 function onDisconnected() {
-    addLog('Disconnected.');
+    addLog('Desconectado.');
 }
 
 function connect() {
@@ -73,12 +73,12 @@ function connect() {
 
     if (bluetoothDevice != null) bluetoothDevice.gatt.disconnect();
     resetVariables();
-    addLog("Searching for devices");
+    addLog("Buscando dispositivos...");
     connectTrys = 0;
     navigator.bluetooth.requestDevice(deviceOptions).then(device => {
         bluetoothDevice = device;
         bluetoothDevice.addEventListener('gattserverdisconnected', onDisconnected);
-        addLog("Connecting to: " + bluetoothDevice.name);
+        addLog("Conectando a: " + bluetoothDevice.name);
         doConnect();
     }).catch(handleError);
 }
@@ -95,7 +95,7 @@ function doConnect() {
     }).then(characteristic => {
         addClog("Found write characteristic");
         writeCharacteristic = characteristic;
-        let s = "Connected.";
+        let s = "Conectado. Listo para actualizar.";
         addClog(s);
         addLog(s);
         setStatus(s);
@@ -105,13 +105,13 @@ function doConnect() {
 function reConnect() {
     if (bluetoothDevice != null) bluetoothDevice.gatt.disconnect();
     resetVariables();
-    addLog("Reconnect");
+    addLog("Reconectando...");
     connectTrys = 0;
     doConnect();
 }
 
 function startDFU() {
-    addLog("Start DFU");
+    addLog("Iniciando actualización...");
     updateBegin();
 }
 
@@ -130,11 +130,11 @@ function clearLog() {
 }
 
 function setStatus(status) {
-    $("percent").innerHTML = "Status: " + status;
+    $("percent").innerHTML = "Estado: " + status;
 }
 
 function updateFail(err) {
-    let s = "Update error: " + err;
+    let s = "Error en actualización: " + err;
     addClog(s);
     addLog(s);
     setStatus(s);
@@ -181,12 +181,11 @@ function getHexCRC(data) {
     return tempCRC.substring(2, 4) + tempCRC.substring(0, 2);
 }
 
-// Procesa el ArrayBuffer del binario (usado por la precarga automática)
 function procesarFirmwareBuffer(arrayBuffer) {
     firmwareArray = bytesToHex(arrayBuffer);
     if (firmwareArray.substring(16, 24) != "4b4e4c54") {
-        alert("Error: El archivo firmware.bin no es un firmware válido de Telink.");
-        addLog("Error: Selected file is not a valid Telink firmware .bin");
+        alert("Error: El archivo firmware.bin no es un firmware válido.");
+        addLog("Error: Archivo incompatible.");
         blockCount = 0;
         firmwareArray = "";
         return;
@@ -201,7 +200,6 @@ function procesarFirmwareBuffer(arrayBuffer) {
     addLog("Bloques a enviar: " + blockCount);
 }
 
-// Precarga automática al abrir la página en GitHub Pages
 window.onload = async function() {
     try {
         addLog("Descargando firmware precargado...");
@@ -217,7 +215,7 @@ window.onload = async function() {
 
 function updateBegin() {
     if (blockCount <= 0) {
-        addLog("No firmware loaded, aborting");
+        addLog("No hay firmware cargado, cancelando.");
         return;
     }
 
@@ -242,7 +240,7 @@ function sendOTAblock(blockNr) {
         sendLastOTA();
         return;
     }
-    setStatus("Sending block nr: " + blockNr + " from " + blockCount + ", " + Math.floor(blockNr / (blockCount * 1.0) * 100) + "% done, time since start " + ((new Date().getTime() - startTime) / 1000.0).toFixed(2) + "s");
+    setStatus("Enviando bloque: " + blockNr + " de " + blockCount + " (" + Math.floor(blockNr / (blockCount * 1.0) * 100) + "% completado) - " + ((new Date().getTime() - startTime) / 1000.0).toFixed(2) + "s");
     var blockNrString = getHexBLockCount(blockNr);
     var blockString = blockNrString + firmwareArray.substring(blockNr * 32, blockNr * 32 + 32);
     var blockCRC = getHexCRC(blockString);
@@ -272,7 +270,7 @@ function getHexBLockCount(count) {
 function sendLastOTA() {
     var data = "02ff" + getHexBLockCount(blockCount - 1) + getHexBLockCount(~(blockCount - 1) & 0xffff);
     otaCharSend(data).then(function(character) {
-        let s = "Update done after " + (new Date().getTime() - startTime) / 1000 + " seconds";
+        let s = "¡Actualización completada en " + ((new Date().getTime() - startTime) / 1000).toFixed(1) + " segundos!";
         addClog(s);
         addLog(s);
         setStatus(s);
@@ -286,13 +284,13 @@ var otaCharSend = function(data) {
         writeCharacteristic.writeValue(hexToBytes(data)).then(function(character) {
             resolve("ok");
         }).catch(function(err) {
-            reject("some error while sending char data");
+            reject("Error enviando datos");
         });
     });
 }
 </script>
 
-<h1>Actualizador Telink BLE OTA</h1>
+<h1>Actualizador de Controles Philips</h1>
 <hr>
 <div style="display:none;">
   Services UUID:<br>
@@ -301,19 +299,19 @@ var otaCharSend = function(data) {
   <input size="40" type="text" id="iPChar" value="00010203-0405-0607-0809-0a0b0c0d2b12" maxlength="36"><br>
 </div>
 
-<button type="button" onclick="connect();">1. Connect</button>
-<button type="button" onclick="reConnect();">Reconnect</button><br><br>
+<button type="button" onclick="connect();">1. Conectar Control</button>
+<button type="button" onclick="reConnect();">Reconectar</button><br><br>
 
-<label for="hideUnknown">Hide unknown</label>
+<label for="hideUnknown">Ocultar dispositivos sin nombre</label>
 <input type="checkbox" id="hideUnknown" checked><br>
-<label for="namePrefix">BLE device name prefix filter(s)</label>
-<input type="text" id="namePrefix" value="" placeholder="LYWSD03,ATC"><br><hr>
+<label for="namePrefix">Filtro por nombre Bluetooth</label>
+<input type="text" id="namePrefix" value="" placeholder="Ej. Philips"><br><hr>
 
 <p><strong>Firmware precargado listo para instalar.</strong></p>
-<div id="percent">Status: waiting for you to connect a device</div>
-<button type="button" onclick="startDFU();">2. Start Flashing</button><br><hr>
+<div id="percent">Estado: esperando conexión con el control</div>
+<button type="button" onclick="startDFU();">2. Empezar Actualización</button><br><hr>
 
-<button type="button" onclick="clearLog();">Clear Log</button><br>
+<button type="button" onclick="clearLog();">Limpiar Registro</button><br>
 <div id="log"></div>
 </body>
 </html>
