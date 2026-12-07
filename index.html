@@ -6,20 +6,20 @@
 <title>Actualizador de Controles Philips</title>
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background-color: #f0f2f5; margin: 0; padding: 16px; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #1f2937; }
-  .card { background: #ffffff; width: 100%; max-width: 450px; padding: 22px 20px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
-  h1 { font-size: 20px; margin: 0 0 4px 0; color: #111827; text-align: center; }
-  p.subtitle { font-size: 13px; color: #6b7280; margin: 0 0 14px 0; text-align: center; }
+  body { background-color: #f0f2f5; margin: 0; padding: 12px; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #1f2937; }
+  .card { background: #ffffff; width: 100%; max-width: 430px; padding: 18px 18px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+  h1 { font-size: 19px; margin: 0 0 4px 0; color: #111827; text-align: center; }
+  p.subtitle { font-size: 13px; color: #6b7280; margin: 0 0 12px 0; text-align: center; }
   
-  /* Escenario de la foto real del control con puntos interactivos */
-  .remote-stage { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; margin-bottom: 14px; text-align: center; cursor: pointer; }
-  .remote-wrapper { position: relative; display: inline-block; width: 175px; margin: 0 auto; user-select: none; }
+  /* Escenario compacto de la foto real del control */
+  .remote-stage { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; margin-bottom: 12px; text-align: center; cursor: pointer; }
+  .remote-wrapper { position: relative; display: inline-block; width: 145px; margin: 0 auto; user-select: none; }
   .remote-wrapper img { width: 100%; height: auto; display: block; }
 
   /* Animaciones sobre la foto real */
   @keyframes pulseRing {
     0%, 15% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.2; box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
-    30%, 75% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); background: rgba(59, 130, 246, 0.35); }
+    30%, 75% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; box-shadow: 0 0 0 9px rgba(37, 99, 235, 0); background: rgba(59, 130, 246, 0.35); }
     90%, 100% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.2; }
   }
   @keyframes ledBlueFlash {
@@ -31,13 +31,12 @@
     80%, 100% { width: 100%; }
   }
 
-  /* LED superior en AZUL brillante */
   .hotspot-led {
     position: absolute;
     top: 7.2%;
     left: 26.8%;
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: #60a5fa;
     transform: translate(-50%, -50%);
@@ -47,8 +46,8 @@
   .hotspot-btn {
     position: absolute;
     top: 43.2%;
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     border: 2.5px solid #3b82f6;
     background: rgba(59, 130, 246, 0.2);
@@ -56,14 +55,14 @@
     animation: pulseRing 3.6s infinite ease-in-out;
     pointer-events: none;
   }
-  .hotspot-back { left: 25.5%; }  /* Botón Atrás (←) */
-  .hotspot-home { left: 47.2%; }  /* Botón Inicio (⌂) */
+  .hotspot-back { left: 25.5%; }
+  .hotspot-home { left: 47.2%; }
 
-  .hold-meter { width: 180px; height: 6px; background: #cbd5e1; border-radius: 99px; margin: 8px auto 4px auto; overflow: hidden; }
+  .hold-meter { width: 160px; height: 5px; background: #cbd5e1; border-radius: 99px; margin: 6px auto 4px auto; overflow: hidden; }
   .hold-fill { height: 100%; background: #2563eb; animation: holdBar 3.6s infinite linear; }
-  .remote-caption { font-size: 12px; color: #334155; font-weight: 500; margin-top: 4px; display: block; }
+  .remote-caption { font-size: 12px; color: #334155; font-weight: 500; display: block; line-height: 1.35; }
 
-  /* Botones interactivos previos */
+  /* Único botón de confirmación */
   .step-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 14px; margin-bottom: 10px; border: 2px solid #e2e8f0; border-radius: 12px; background: #f8fafc; cursor: pointer; text-align: left; font-size: 13px; font-weight: 500; color: #334155; transition: all 0.2s; }
   .step-btn:hover { border-color: #93c5fd; }
   .step-btn.checked { border-color: #16a34a; background: #f0fdf4; color: #166534; }
@@ -71,7 +70,7 @@
   .step-btn.checked .badge { background: #16a34a; color: #ffffff; }
 
   /* Botones principales */
-  .btn { display: block; width: 100%; padding: 13px; font-size: 15px; font-weight: 600; border: none; border-radius: 10px; cursor: pointer; margin-top: 8px; transition: background 0.2s, opacity 0.2s; }
+  .btn { display: block; width: 100%; padding: 13px; font-size: 15px; font-weight: 600; border: none; border-radius: 10px; cursor: pointer; margin-top: 6px; transition: background 0.2s, opacity 0.2s; }
   .btn-primary { background-color: #2563eb; color: white; }
   .btn-primary:hover:not(:disabled) { background-color: #1d4ed8; }
   .btn-success { background-color: #16a34a; color: white; }
@@ -80,19 +79,19 @@
 
   /* Panel del actualizador */
   #updaterView { display: none; }
-  #percent { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px; margin: 10px 0; font-size: 13px; font-weight: 600; color: #0056b3; text-align: center; }
-  #log { background: #f4f4f4; padding: 8px; border: 1px solid #ccc; height: 90px; overflow-y: auto; font-family: monospace; font-size: 11px; margin-top: 10px; border-radius: 8px; }
-  .filter-box { font-size: 12px; color: #4b5563; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e5e7eb; }
+  #percent { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin: 10px 0; font-size: 13px; font-weight: 600; color: #0056b3; text-align: center; }
+  #log { background: #f4f4f4; padding: 8px; border: 1px solid #ccc; height: 80px; overflow-y: auto; font-family: monospace; font-size: 11px; margin-top: 8px; border-radius: 8px; }
+  .filter-box { font-size: 12px; color: #4b5563; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e5e7eb; }
 </style>
 </head>
 <body>
 
 <div class="card">
   <h1>Actualizador de Controles Philips</h1>
-  <p id="mainSubtitle" class="subtitle">Realice y confirme los pasos previos para continuar:</p>
+  <p id="mainSubtitle" class="subtitle">Realice la acción en el control y confirme para continuar:</p>
 
-  <!-- FOTO REAL DEL CONTROL CON ANIMACIÓN DE LUZ AZUL (Permanente) -->
-  <div class="remote-stage" onclick="confirmFromRemote()" title="Toque aquí para confirmar que presionó ambos botones">
+  <!-- FOTO REAL DEL CONTROL CON ANIMACIÓN DE LUZ AZUL (Permanente y compacta) -->
+  <div class="remote-stage" onclick="confirmFromRemote()" title="Toque aquí para confirmar">
     <div class="remote-wrapper">
       <img src="./control.png" alt="Control Philips">
       <div class="hotspot-led"></div>
@@ -104,20 +103,15 @@
     <span class="remote-caption">Presione juntos <strong>Atrás (&larr;) + Inicio (&#8962;)</strong> por <strong>6 segundos</strong> hasta que parpadee la <strong style="color:#2563eb;">luz azul</strong>.</span>
   </div>
 
-  <!-- VISTA 1: MENÚ INTERACTIVO DE CONFIRMACIÓN -->
+  <!-- VISTA 1: ÚNICA CONFIRMACIÓN -->
   <div id="prepView">
-    <button type="button" id="checkBtn1" class="step-btn checked" onclick="toggleCheck(1)">
-      <span><strong>Paso 1:</strong> Bluetooth y Ubicación (GPS) encendidos en este teléfono/PC.</span>
-      <span id="badge1" class="badge">Listo ✓</span>
-    </button>
-
-    <button type="button" id="checkBtn2" class="step-btn" onclick="toggleCheck(2)">
-      <span><strong>Paso 2:</strong> Ya presioné <strong>Atrás (&larr;) + Inicio (&#8962;)</strong> por 6s y la <strong style="color:#2563eb;">luz azul</strong> parpadea.</span>
-      <span id="badge2" class="badge">Confirmar</span>
+    <button type="button" id="checkBtn" class="step-btn" onclick="toggleCheck()">
+      <span>Ya presioné <strong>Atrás (&larr;) + Inicio (&#8962;)</strong> por 6s y la <strong style="color:#2563eb;">luz azul</strong> está parpadeando.</span>
+      <span id="badge" class="badge">Confirmar</span>
     </button>
 
     <button type="button" id="btnContinue" class="btn btn-primary" onclick="goToUpdater()" disabled>
-      Confirmar y Continuar al Actualizador &rarr;
+      Continuar al Actualizador &rarr;
     </button>
   </div>
 
@@ -141,40 +135,31 @@
     </div>
 
     <div id="log"></div>
-    <button type="button" onclick="clearLog();" style="margin-top:8px; font-size:11px; padding:5px 10px; cursor:pointer;">Limpiar Registro</button>
+    <button type="button" onclick="clearLog();" style="margin-top:6px; font-size:11px; padding:5px 10px; cursor:pointer;">Limpiar Registro</button>
   </div>
 </div>
 
 <script>
 // --- LÓGICA DEL MENÚ INTERACTIVO ---
-let step1Done = true;
-let step2Done = false;
+let stepDone = false;
 
-function toggleCheck(step) {
-    if (step === 1) {
-        step1Done = !step1Done;
-        const btn = document.getElementById('checkBtn1');
-        const badge = document.getElementById('badge1');
-        btn.classList.toggle('checked', step1Done);
-        badge.textContent = step1Done ? 'Listo ✓' : 'Confirmar';
-    } else if (step === 2) {
-        step2Done = !step2Done;
-        const btn = document.getElementById('checkBtn2');
-        const badge = document.getElementById('badge2');
-        btn.classList.toggle('checked', step2Done);
-        badge.textContent = step2Done ? 'Listo ✓' : 'Confirmar';
-    }
-    document.getElementById('btnContinue').disabled = !(step1Done && step2Done);
+function toggleCheck() {
+    stepDone = !stepDone;
+    const btn = document.getElementById('checkBtn');
+    const badge = document.getElementById('badge');
+    btn.classList.toggle('checked', stepDone);
+    badge.textContent = stepDone ? 'Listo ✓' : 'Confirmar';
+    document.getElementById('btnContinue').disabled = !stepDone;
 }
 
 function confirmFromRemote() {
-    if (!step2Done && document.getElementById('prepView').style.display !== 'none') {
-        toggleCheck(2);
+    if (!stepDone && document.getElementById('prepView').style.display !== 'none') {
+        toggleCheck();
     }
 }
 
 function goToUpdater() {
-    if (step1Done && step2Done) {
+    if (stepDone) {
         document.getElementById('prepView').style.display = 'none';
         document.getElementById('updaterView').style.display = 'block';
         document.getElementById('mainSubtitle').textContent = 'Firmware precargado listo para instalar.';
