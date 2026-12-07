@@ -7,24 +7,25 @@
 <style>
   * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background-color: #f0f2f5; margin: 0; padding: 12px; display: flex; justify-content: center; align-items: center; min-height: 100vh; color: #1f2937; }
-  .card { background: #ffffff; width: 100%; max-width: 430px; padding: 18px 18px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
-  h1 { font-size: 19px; margin: 0 0 4px 0; color: #111827; text-align: center; }
-  p.subtitle { font-size: 13px; color: #6b7280; margin: 0 0 12px 0; text-align: center; }
-  
-  /* Escenario compacto de la foto real del control */
-  .remote-stage { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; margin-bottom: 12px; text-align: center; cursor: pointer; }
-  .remote-wrapper { position: relative; display: inline-block; width: 145px; margin: 0 auto; user-select: none; }
+  .card { background: #ffffff; width: 100%; max-width: 420px; padding: 20px 18px; border-radius: 20px; box-shadow: 0 12px 30px rgba(0,0,0,0.09); text-align: center; }
+  h1 { font-size: 20px; margin: 0 0 4px 0; color: #111827; font-weight: 800; }
+  p.subtitle { font-size: 13px; color: #64748b; margin: 0 0 12px 0; }
+
+  /* Escenario de la foto real del control */
+  .remote-stage { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 10px; margin-bottom: 14px; cursor: pointer; transition: border-color 0.2s; }
+  .remote-stage:hover { border-color: #93c5fd; }
+  .remote-wrapper { position: relative; display: inline-block; width: 135px; margin: 0 auto; user-select: none; }
   .remote-wrapper img { width: 100%; height: auto; display: block; }
 
   /* Animaciones sobre la foto real */
   @keyframes pulseRing {
-    0%, 15% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.2; box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
-    30%, 75% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; box-shadow: 0 0 0 9px rgba(37, 99, 235, 0); background: rgba(59, 130, 246, 0.35); }
-    90%, 100% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.2; }
+    0%, 15% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.25; box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+    30%, 75% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); background: rgba(59, 130, 246, 0.4); }
+    90%, 100% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.25; }
   }
   @keyframes ledBlueFlash {
     0%, 49% { opacity: 0.1; }
-    50%, 100% { opacity: 1; box-shadow: 0 0 12px 4px #3b82f6; }
+    50%, 100% { opacity: 1; box-shadow: 0 0 14px 4px #3b82f6; }
   }
   @keyframes holdBar {
     0%, 15% { width: 0%; }
@@ -35,8 +36,8 @@
     position: absolute;
     top: 7.2%;
     left: 26.8%;
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: #60a5fa;
     transform: translate(-50%, -50%);
@@ -49,8 +50,8 @@
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    border: 2.5px solid #3b82f6;
-    background: rgba(59, 130, 246, 0.2);
+    border: 2.5px solid #2563eb;
+    background: rgba(59, 130, 246, 0.25);
     transform: translate(-50%, -50%);
     animation: pulseRing 3.6s infinite ease-in-out;
     pointer-events: none;
@@ -58,40 +59,43 @@
   .hotspot-back { left: 25.5%; }
   .hotspot-home { left: 47.2%; }
 
-  .hold-meter { width: 160px; height: 5px; background: #cbd5e1; border-radius: 99px; margin: 6px auto 4px auto; overflow: hidden; }
+  .hold-meter { width: 150px; height: 5px; background: #cbd5e1; border-radius: 99px; margin: 6px auto 5px auto; overflow: hidden; }
   .hold-fill { height: 100%; background: #2563eb; animation: holdBar 3.6s infinite linear; }
-  .remote-caption { font-size: 12px; color: #334155; font-weight: 500; display: block; line-height: 1.35; }
+  .remote-caption { font-size: 13px; color: #1e293b; font-weight: 500; display: block; line-height: 1.35; }
 
-  /* Único botón de confirmación */
-  .step-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 14px; margin-bottom: 10px; border: 2px solid #e2e8f0; border-radius: 12px; background: #f8fafc; cursor: pointer; text-align: left; font-size: 13px; font-weight: 500; color: #334155; transition: all 0.2s; }
-  .step-btn:hover { border-color: #93c5fd; }
+  /* Botón de confirmación */
+  .step-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px; margin-bottom: 12px; border: 2px solid #cbd5e1; border-radius: 14px; background: #f8fafc; cursor: pointer; text-align: left; font-size: 14px; font-weight: 600; color: #334155; transition: all 0.2s; }
   .step-btn.checked { border-color: #16a34a; background: #f0fdf4; color: #166534; }
-  .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; background: #e2e8f0; color: #475569; margin-left: 8px; white-space: nowrap; }
+  .badge { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; background: #e2e8f0; color: #475569; margin-left: 8px; white-space: nowrap; }
   .step-btn.checked .badge { background: #16a34a; color: #ffffff; }
 
-  /* Botones principales */
-  .btn { display: block; width: 100%; padding: 13px; font-size: 15px; font-weight: 600; border: none; border-radius: 10px; cursor: pointer; margin-top: 6px; transition: background 0.2s, opacity 0.2s; }
-  .btn-primary { background-color: #2563eb; color: white; }
-  .btn-primary:hover:not(:disabled) { background-color: #1d4ed8; }
-  .btn-success { background-color: #16a34a; color: white; }
-  .btn-success:hover:not(:disabled) { background-color: #15803d; }
-  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  /* Botón gigante principal */
+  .btn-main { display: block; width: 100%; padding: 16px; font-size: 16px; font-weight: 700; border: none; border-radius: 14px; cursor: pointer; background-color: #2563eb; color: white; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); transition: all 0.2s; }
+  .btn-main:hover:not(:disabled) { background-color: #1d4ed8; transform: translateY(-1px); }
+  .btn-main:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
 
-  /* Panel del actualizador */
+  /* Vista 2: Progreso visual simple */
   #updaterView { display: none; }
-  #percent { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin: 10px 0; font-size: 13px; font-weight: 600; color: #0056b3; text-align: center; }
-  #log { background: #f4f4f4; padding: 8px; border: 1px solid #ccc; height: 80px; overflow-y: auto; font-family: monospace; font-size: 11px; margin-top: 8px; border-radius: 8px; }
-  .filter-box { font-size: 12px; color: #4b5563; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e5e7eb; }
+  .arch-hint { background: #eff6ff; border: 2px dashed #3b82f6; border-radius: 12px; padding: 12px; margin-bottom: 14px; font-size: 14px; color: #1e40af; font-weight: 600; line-height: 1.4; }
+  .arch-badge { display: inline-block; background: #2563eb; color: #fff; padding: 2px 10px; border-radius: 6px; font-weight: 800; letter-spacing: 0.5px; }
+
+  .status-banner { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; margin: 12px 0; font-size: 15px; font-weight: 700; color: #0f172a; }
+  .status-ok { background: #f0fdf4; border-color: #86efac; color: #166534; }
+  .status-err { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+
+  .progress-wrap { width: 100%; height: 22px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 12px 0; display: none; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #16a34a); transition: width 0.2s ease; }
+  .big-percent { font-size: 26px; font-weight: 800; color: #16a34a; margin: 4px 0; display: none; }
 </style>
 </head>
 <body>
 
 <div class="card">
-  <h1>Actualizador de Controles Philips</h1>
-  <p id="mainSubtitle" class="subtitle">Realice la acción en el control y confirme para continuar:</p>
+  <h1>Actualizador Control Philips</h1>
+  <p id="mainSubtitle" class="subtitle">Paso 1 de 2: Prepare su control remoto</p>
 
-  <!-- FOTO REAL DEL CONTROL CON ANIMACIÓN DE LUZ AZUL (Permanente y compacta) -->
-  <div class="remote-stage" onclick="confirmFromRemote()" title="Toque aquí para confirmar">
+  <!-- FOTO REAL DEL CONTROL CON ANIMACIÓN DE LUZ AZUL -->
+  <div class="remote-stage" onclick="confirmFromRemote()" title="Toque aquí si la luz azul ya parpadea">
     <div class="remote-wrapper">
       <img src="./control.png" alt="Control Philips">
       <div class="hotspot-led"></div>
@@ -103,44 +107,39 @@
     <span class="remote-caption">Presione juntos <strong>Atrás (&larr;) + Inicio (&#8962;)</strong> por <strong>6 segundos</strong> hasta que parpadee la <strong style="color:#2563eb;">luz azul</strong>.</span>
   </div>
 
-  <!-- VISTA 1: ÚNICA CONFIRMACIÓN -->
+  <!-- VISTA 1: CONFIRMACIÓN -->
   <div id="prepView">
     <button type="button" id="checkBtn" class="step-btn" onclick="toggleCheck()">
-      <span>Ya presioné <strong>Atrás (&larr;) + Inicio (&#8962;)</strong> por 6s y la <strong style="color:#2563eb;">luz azul</strong> está parpadeando.</span>
-      <span id="badge" class="badge">Confirmar</span>
+      <span>La <strong style="color:#2563eb;">luz azul</strong> del control ya está parpadeando</span>
+      <span id="badge" class="badge">Tocar aquí</span>
     </button>
 
-    <button type="button" id="btnContinue" class="btn btn-primary" onclick="goToUpdater()" disabled>
-      Continuar al Actualizador &rarr;
+    <button type="button" id="btnContinue" class="btn-main" onclick="goToUpdater()" disabled>
+      Siguiente &rarr;
     </button>
   </div>
 
-  <!-- VISTA 2: ACTUALIZADOR BLE OTA -->
+  <!-- VISTA 2: BÚSQUEDA DE "ARCH" E INSTALACIÓN AUTOMÁTICA -->
   <div id="updaterView">
-    <div style="display:none;">
-      <input type="text" id="iPServ" value="00010203-0405-0607-0809-0a0b0c0d1912" maxlength="36">
-      <input type="text" id="iPChar" value="00010203-0405-0607-0809-0a0b0c0d2b12" maxlength="36">
+    <div class="arch-hint">
+      Toque el botón azul de abajo, seleccione <span class="arch-badge">ARCH</span> en la lista y la actualización empezará sola.
     </div>
 
-    <div id="percent">Estado: esperando conexión con el control</div>
+    <div id="statusBanner" class="status-banner">Listo para buscar su control</div>
 
-    <button type="button" class="btn btn-primary" onclick="connect();">1. Conectar Control</button>
-    <button type="button" class="btn btn-success" onclick="startDFU();">2. Empezar Actualización</button>
-
-    <div class="filter-box">
-      <label><input type="checkbox" id="hideUnknown" checked> Ocultar dispositivos sin nombre</label><br>
-      <div style="margin-top:6px;">
-        Filtro por nombre: <input type="text" id="namePrefix" value="" placeholder="Ej. Philips" style="padding:4px; width:140px;">
-      </div>
+    <div id="bigPercent" class="big-percent">0%</div>
+    <div id="progressWrap" class="progress-wrap">
+      <div id="progressFill" class="progress-fill"></div>
     </div>
 
-    <div id="log"></div>
-    <button type="button" onclick="clearLog();" style="margin-top:6px; font-size:11px; padding:5px 10px; cursor:pointer;">Limpiar Registro</button>
+    <button type="button" id="btnConnect" class="btn-main" onclick="connectAndFlash();">
+      Buscar "ARCH" y Actualizar
+    </button>
   </div>
 </div>
 
 <script>
-// --- LÓGICA DEL MENÚ INTERACTIVO ---
+// --- LÓGICA DE INTERFAZ ---
 let stepDone = false;
 
 function toggleCheck() {
@@ -148,7 +147,7 @@ function toggleCheck() {
     const btn = document.getElementById('checkBtn');
     const badge = document.getElementById('badge');
     btn.classList.toggle('checked', stepDone);
-    badge.textContent = stepDone ? 'Listo ✓' : 'Confirmar';
+    badge.textContent = stepDone ? '¡Listo! ✓' : 'Tocar aquí';
     document.getElementById('btnContinue').disabled = !stepDone;
 }
 
@@ -162,199 +161,111 @@ function goToUpdater() {
     if (stepDone) {
         document.getElementById('prepView').style.display = 'none';
         document.getElementById('updaterView').style.display = 'block';
-        document.getElementById('mainSubtitle').textContent = 'Firmware precargado listo para instalar.';
+        document.getElementById('mainSubtitle').textContent = 'Paso 2 de 2: Conecte y espere';
     }
 }
 
-// --- LÓGICA DE TELINK OTA ---
-var PServ = '00010203-0405-0607-0809-0a0b0c0d1912';
-var PChar = '00010203-0405-0607-0809-0a0b0c0d2b12';
-var bluetoothDevice, gattServer, Theservice, writeCharacteristic;
-var firmwareArray = "", startTime = 0, blockCount = 0;
-var connectTrys = 0;
+function setBanner(text, type = '') {
+    const el = document.getElementById('statusBanner');
+    el.textContent = text;
+    el.className = 'status-banner ' + type;
+}
 
-var $ = function(id) { return document.getElementById(id); }
+// --- LÓGICA BLE TELINK OTA AUTOMÁTICA ---
+const PServ = '00010203-0405-0607-0809-0a0b0c0d1912';
+const PChar = '00010203-0405-0607-0809-0a0b0c0d2b12';
+
+let bluetoothDevice = null;
+let gattServer = null;
+let writeCharacteristic = null;
+let firmwareArray = "";
+let startTime = 0;
+let blockCount = 0;
+let isFlashing = false;
 
 function resetVariables() {
     gattServer = null;
-    Theservice = null;
     writeCharacteristic = null;
 }
 
 function handleError(error) {
-    addLog(error);
+    console.error(error);
     resetVariables();
-    if (connectTrys < 5) {
-        connectTrys++;
-        addLog("Reintento " + connectTrys + " de 5");
-        doConnect();
-    } else {
-        addLog("No se pudo conectar tras varios intentos.");
-        connectTrys = 0;
-    }
+    isFlashing = false;
+    document.getElementById('btnConnect').disabled = false;
+    document.getElementById('btnConnect').textContent = 'Reintentar Buscar "ARCH"';
+    setBanner("No se pudo completar. Vuelva a presionar Atrás + Inicio por 6s y reintente.", "status-err");
 }
 
 function onDisconnected() {
-    addLog('Desconectado.');
+    if (isFlashing) {
+        handleError("Desconectado durante actualización");
+    }
 }
 
-function connect() {
-    PServ = $('iPServ').value;
-    PChar = $('iPChar').value;
-    var deviceOptions = {
-        optionalServices: [PServ],
-        acceptAllDevices: true,
-    };
-    const hideUnknown = $('hideUnknown').checked;
-    const namePrefix = $('namePrefix').value;
-    if (hideUnknown) {
-        deviceOptions.acceptAllDevices = false;
-        deviceOptions.filters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz"
-            .split("")
-            .map((x) => ({ namePrefix: x }));
-    } 
-    if (namePrefix) {
-        deviceOptions.acceptAllDevices = false;
-        deviceOptions.filters = namePrefix.split(",")
-            .map((x) => ({ namePrefix: x }));
+function connectAndFlash() {
+    if (blockCount <= 0) {
+        setBanner("Cargando archivo... espere 2 segundos e intente de nuevo.", "status-err");
+        return;
     }
 
-    if (bluetoothDevice != null) bluetoothDevice.gatt.disconnect();
+    // Filtra exclusivamente dispositivos que empiecen con "ARCH"
+    const deviceOptions = {
+        filters: [
+            { namePrefix: 'ARCH' },
+            { namePrefix: 'arch' }
+        ],
+        optionalServices: [PServ]
+    };
+
+    if (bluetoothDevice != null && bluetoothDevice.gatt.connected) {
+        bluetoothDevice.gatt.disconnect();
+    }
     resetVariables();
-    addLog("Buscando dispositivos...");
-    connectTrys = 0;
+    setBanner("Buscando ARCH... Seleccione ARCH en la ventana.");
+
     navigator.bluetooth.requestDevice(deviceOptions).then(device => {
         bluetoothDevice = device;
         bluetoothDevice.addEventListener('gattserverdisconnected', onDisconnected);
-        addLog("Conectando a: " + bluetoothDevice.name);
-        doConnect();
-    }).catch(handleError);
-}
-
-function doConnect() {
-    bluetoothDevice.gatt.connect().then(server => {
+        document.getElementById('btnConnect').disabled = true;
+        setBanner("Conectando con " + bluetoothDevice.name + "...");
+        return bluetoothDevice.gatt.connect();
+    }).then(server => {
         gattServer = server;
         return gattServer.getPrimaryService(PServ);
     }).then(service => {
-        Theservice = service;
-        return Theservice.getCharacteristic(PChar);
+        return service.getCharacteristic(PChar);
     }).then(characteristic => {
         writeCharacteristic = characteristic;
-        let s = "Conectado. Listo para actualizar.";
-        addLog(s);
-        setStatus(s);
-    }).catch(handleError);
+        setBanner("¡Conectado! Instalando actualización, no toque nada...");
+        // Inicia el flasheo automáticamente sin pedir otro botón
+        startDFU();
+    }).catch(err => {
+        if (err && err.name === 'NotFoundError') {
+            setBanner("Búsqueda cancelada. Toque el botón azul y elija ARCH.");
+        } else {
+            handleError(err);
+        }
+    });
 }
 
 function startDFU() {
-    addLog("Iniciando actualización...");
-    updateBegin();
-}
+    isFlashing = true;
+    document.getElementById('progressWrap').style.display = 'block';
+    document.getElementById('bigPercent').style.display = 'block';
+    document.getElementById('progressFill').style.width = '0%';
+    document.getElementById('bigPercent').textContent = '0%';
 
-function addLog(logTXT) {
-    var time = new Date().toLocaleTimeString();
-    $("log").innerHTML += time + ": " + logTXT + "<br>";
-    $("log").scrollTop = $("log").scrollHeight;
-}
-
-function clearLog() {
-    $("log").innerHTML = "";
-}
-
-function setStatus(status) {
-    $("percent").innerHTML = "Estado: " + status;
-}
-
-function updateFail(err) {
-    let s = "Error en actualización: " + err;
-    addLog(s);
-    setStatus(s);
-}
-
-function decimalToHex(d) {
-    var hex = Number(d).toString(16);
-    while (hex.length < 4) hex = "0" + hex;
-    return hex;
-}
-
-function hexToBytes(hex) {
-    for (var bytes = [], c = 0; c < hex.length; c += 2)
-        bytes.push(parseInt(hex.substr(c, 2), 16));
-    return new Uint8Array(bytes);
-}
-
-function bytesToHex(data) {
-    return new Uint8Array(data).reduce(function(memo, i) {
-        return memo + ("0" + i.toString(16)).slice(-2);
-    }, "");
-}
-
-function crc16_modbus(buffer) {
-    var crc = 0xFFFF;
-    var odd;
-    for (var i = 0; i < buffer.length; i++) {
-        crc = crc ^ buffer[i];
-        for (var j = 0; j < 8; j++) {
-            odd = crc & 0x0001;
-            crc = crc >> 1;
-            if (odd) crc = crc ^ 0xA001;
-        }
-    }
-    return crc;
-}
-
-function getHexCRC(data) {
-    var tempCRC = decimalToHex(crc16_modbus(hexToBytes(data)));
-    return tempCRC.substring(2, 4) + tempCRC.substring(0, 2);
-}
-
-function procesarFirmwareBuffer(arrayBuffer) {
-    firmwareArray = bytesToHex(arrayBuffer);
-    if (firmwareArray.substring(16, 24) != "4b4e4c54") {
-        alert("Error: El archivo firmware.bin no es un firmware válido.");
-        addLog("Error: Archivo incompatible.");
-        blockCount = 0;
-        firmwareArray = "";
-        return;
-    }
-    addLog("Firmware precargado listo (" + (firmwareArray.length / 2) + " bytes)");
-
-    if (firmwareArray.length % 32 !== 0) {
-        var padHex = "ffffffffffffffffffffffffffffffff";
-        firmwareArray += padHex.substr(0, 32 - firmwareArray.length % 32);
-    }
-    blockCount = firmwareArray.length / 32;
-    addLog("Bloques a enviar: " + blockCount);
-}
-
-window.onload = async function() {
-    try {
-        addLog("Descargando firmware precargado...");
-        const response = await fetch('./firmware.bin?v=' + Date.now());
-        if (!response.ok) throw new Error("No se encontró firmware.bin");
-        const buffer = await response.arrayBuffer();
-        procesarFirmwareBuffer(buffer);
-    } catch (err) {
-        addLog("Error cargando firmware: " + err.message);
-        alert("No se pudo cargar el firmware automáticamente.");
-    }
-}
-
-function updateBegin() {
-    if (blockCount <= 0) {
-        addLog("No hay firmware cargado, cancelando.");
-        return;
-    }
-    setTimeout(function() {
-        otaCharSend("00ff").then(function() {
-            otaCharSend("01ff").then(function() {
-                setTimeout(function() {
-                    startTime = new Date().getTime();
-                    sendOTAblock(0);
-                }, 300);
-            }).catch(updateFail);
-        }).catch(updateFail);
-    }, 500);
+    setTimeout(() => {
+        otaCharSend("00ff").then(() => {
+            return otaCharSend("01ff");
+        }).then(() => {
+            setTimeout(() => {
+                startTime = new Date().getTime();
+                sendOTAblock(0);
+            }, 300);
+        }).catch(handleError);
+    }, 400);
 }
 
 function sendOTAblock(blockNr) {
@@ -362,46 +273,115 @@ function sendOTAblock(blockNr) {
         sendLastOTA();
         return;
     }
-    setStatus("Enviando: " + Math.floor(blockNr / (blockCount * 1.0) * 100) + "% (" + blockNr + "/" + blockCount + ")");
-    var blockNrString = getHexBLockCount(blockNr);
-    var blockString = blockNrString + firmwareArray.substring(blockNr * 32, blockNr * 32 + 32);
-    var blockCRC = getHexCRC(blockString);
-    otaCharSend(blockString + blockCRC).then(function() {
-        setTimeout(function() {
-            if ((blockNr + 1) % 8 == 0) {
-                writeCharacteristic.readValue().then(function() {
+    const pct = Math.floor((blockNr / blockCount) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('bigPercent').textContent = pct + '%';
+    setBanner("Actualizando control... Manténgalo cerca.");
+
+    const blockNrString = getHexBLockCount(blockNr);
+    const blockString = blockNrString + firmwareArray.substring(blockNr * 32, blockNr * 32 + 32);
+    const blockCRC = getHexCRC(blockString);
+
+    otaCharSend(blockString + blockCRC).then(() => {
+        setTimeout(() => {
+            if ((blockNr + 1) % 8 === 0) {
+                writeCharacteristic.readValue().then(() => {
                     sendOTAblock(blockNr + 1);
-                }).catch(updateFail);
+                }).catch(handleError);
             } else {
                 sendOTAblock(blockNr + 1);
             }
         }, 0);
-    }).catch(updateFail);
-}
-
-function getHexBLockCount(count) {
-    var tempHEX = decimalToHex(count);
-    return tempHEX.substring(2, 4) + tempHEX.substring(0, 2);
+    }).catch(handleError);
 }
 
 function sendLastOTA() {
-    var data = "02ff" + getHexBLockCount(blockCount - 1) + getHexBLockCount(~(blockCount - 1) & 0xffff);
-    otaCharSend(data).then(function() {
-        let s = "¡Actualización completada en " + ((new Date().getTime() - startTime) / 1000).toFixed(1) + "s!";
-        addLog(s);
-        setStatus(s);
-    }).catch(updateFail);
+    const data = "02ff" + getHexBLockCount(blockCount - 1) + getHexBLockCount(~(blockCount - 1) & 0xffff);
+    otaCharSend(data).then(() => {
+        isFlashing = false;
+        document.getElementById('progressFill').style.width = '100%';
+        document.getElementById('bigPercent').textContent = '100%';
+        setBanner("¡LISTO! Su control Philips ya está actualizado.", "status-ok");
+        document.getElementById('btnConnect').disabled = false;
+        document.getElementById('btnConnect').textContent = 'Actualizar otro control';
+    }).catch(handleError);
 }
 
-var otaCharSend = function(data) {
-    return new Promise(function(resolve, reject) {
-        writeCharacteristic.writeValue(hexToBytes(data)).then(function() {
-            resolve("ok");
-        }).catch(function() {
-            reject("Error enviando datos");
-        });
-    });
+// Usa writeValueWithoutResponse para evitar el error GATT Error Unknown en Android
+function otaCharSend(data) {
+    const bytes = hexToBytes(data);
+    if (writeCharacteristic.writeValueWithoutResponse) {
+        return writeCharacteristic.writeValueWithoutResponse(bytes);
+    }
+    return writeCharacteristic.writeValue(bytes);
 }
+
+function decimalToHex(d) {
+    let hex = Number(d).toString(16);
+    while (hex.length < 4) hex = "0" + hex;
+    return hex;
+}
+
+function hexToBytes(hex) {
+    const bytes = [];
+    for (let c = 0; c < hex.length; c += 2) {
+        bytes.push(parseInt(hex.substr(c, 2), 16));
+    }
+    return new Uint8Array(bytes);
+}
+
+function bytesToHex(data) {
+    return new Uint8Array(data).reduce((memo, i) => memo + ("0" + i.toString(16)).slice(-2), "");
+}
+
+function crc16_modbus(buffer) {
+    let crc = 0xFFFF;
+    for (let i = 0; i < buffer.length; i++) {
+        crc ^= buffer[i];
+        for (let j = 0; j < 8; j++) {
+            const odd = crc & 0x0001;
+            crc >>= 1;
+            if (odd) crc ^= 0xA001;
+        }
+    }
+    return crc;
+}
+
+function getHexCRC(data) {
+    const tempCRC = decimalToHex(crc16_modbus(hexToBytes(data)));
+    return tempCRC.substring(2, 4) + tempCRC.substring(0, 2);
+}
+
+function getHexBLockCount(count) {
+    const tempHEX = decimalToHex(count);
+    return tempHEX.substring(2, 4) + tempHEX.substring(0, 2);
+}
+
+function procesarFirmwareBuffer(arrayBuffer) {
+    firmwareArray = bytesToHex(arrayBuffer);
+    if (firmwareArray.substring(16, 24) !== "4b4e4c54") {
+        setBanner("Error: Archivo de firmware incompatible.", "status-err");
+        blockCount = 0;
+        firmwareArray = "";
+        return;
+    }
+    if (firmwareArray.length % 32 !== 0) {
+        const padHex = "ffffffffffffffffffffffffffffffff";
+        firmwareArray += padHex.substr(0, 32 - firmwareArray.length % 32);
+    }
+    blockCount = firmwareArray.length / 32;
+}
+
+window.onload = async function() {
+    try {
+        const response = await fetch('./firmware.bin?v=' + Date.now());
+        if (!response.ok) throw new Error("No se encontró firmware.bin");
+        const buffer = await response.arrayBuffer();
+        procesarFirmwareBuffer(buffer);
+    } catch (err) {
+        setBanner("Sin conexión para descargar la actualización. Recargue la página.", "status-err");
+    }
+};
 </script>
 </body>
 </html>
